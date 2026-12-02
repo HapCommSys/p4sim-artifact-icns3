@@ -74,8 +74,8 @@ This section was added on 2026-12-02. The original README assumed that a fresh c
 | Quick Start (`p4-v1model-ipv4-forwarding`) | Exactly | 1114000 / 1113000 bytes sent / received, as in the captured output |
 | Queue test (`p4-queue-test`) | Exactly | All 4 PCAPs byte-identical (SHA-1). Flow 3 max latency 3.076 s, 325 pps received |
 | Tunnel (Sec. 5.3, Fig. 8) | Exactly (packets) | Same packet counts and bytes in all 12 PCAPs; timestamps 1.5–2.8 ms later on average |
-| Fat tree k=6 | Exactly | 54.4 s total run time (README: ~55 s) |
-| Fig. 4, 1 Gbps point | Exactly | 945.18 Mbps (recorded: 945.205 Mbps) |
+| Fat tree k=6 | Yes | Runs and writes 324 PCAP files; 54.4 s total run time (README: ~55 s) |
+| Fig. 4, 1 Gbps point | Yes | 945.18 Mbps (recorded: 945.205 Mbps, 0.003% more) |
 | Fig. 4, other points | In shape | Linear up to the link rate, but only with the `SwitchRate` override. The 10 Gbps point needs a source edit and gives 9445 Mbps (recorded: 9558 P4sim / 9467 ns-3) |
 | Fig. 5 | In shape | P4sim / ns-3 simulate-time ratio: 2.8–2.9× at 100–1000 Mbps and 2.76× at 10 Gbps (recorded: 2.8–3.1×). At low rates the total-time ratio, which Figure 5 plots, is much smaller (16× instead of 60× at 1 Mbps), because the ~5 s start-up of the January 2025 program is gone |
 | Fig. 7 | In shape | Not rerun at the full 10 Gbps load (estimated > 8 h on a debug build). With 1000 flows × 0.1 Mbps: Path A / B ratio 1.041, Path A share 51.00% (recorded: 1.046, 51.13%), and the same synchronized on/off pattern |
@@ -761,7 +761,7 @@ P4sim 2.x (the `main` branch, v2.0.0 and later) is the maintained version. Use i
 
 > **Why added (2026-12):** a plain `git clone` gives 2.x. All examples of this artifact run on 2.x, but several numbers and defaults differ from the paper. This section lists what to expect, so that a different number is not mistaken for a broken setup.
 
-**Setup.** Follow [installation.md](https://github.com/RoboNets-Dresden/p4sim/blob/main/doc/installation.md) (ns-3.39 to 3.49). 2.x finds its P4 programs and flow tables in the build directory, so the path fix above is not needed, and `--enable-modules="p4sim;nix-vector-routing"` is enough.
+**Setup.** Follow [installation.md](https://github.com/RoboNets-Dresden/p4sim/blob/main/doc/installation.md) (ns-3.39 to 3.49). 2.x finds its P4 programs and flow tables in the P4sim folder it was built from, so the path fix above is not needed, and `--enable-modules="p4sim;nix-vector-routing"` is enough.
 
 **What changed.** Each example now checks its own result, prints `[PASS]` or `[FAIL]`, and exits with a non-zero code on `[FAIL]`. The table lists the measurements of the 2026-12-02 rerun (P4sim `main` at `96b230b`, ns-3.39, debug build, one run each).
 

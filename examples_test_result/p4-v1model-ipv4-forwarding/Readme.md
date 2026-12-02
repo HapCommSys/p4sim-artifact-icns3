@@ -2,7 +2,7 @@
 
 This example runs a host-to-host UDP forwarding simulation through a single P4 switch using the **V1model** architecture. It is the baseline benchmark used in **Section 5.1** of the paper to compare throughput and simulation time across p4sim, ns-3 bridge, and Mininet/BMv2.
 
-> **Updated 2026-12.** This page describes P4sim **v1.0.0**, the version behind the paper; a rerun with v1.0.0 on ns-3.39 gave exactly the byte counts and times of the captured output below (only the wall-clock run times differ). The data plotted in Figures 4 and 5 were recorded in January 2025 with this example's predecessor, `p4-ipv4-forwarding-test`, on ns-3.35. For P4sim 2.x, see the [main README](../../Readme.md#using-p4sim-2x-main). Each corrected spot carries a short **Why** note.
+> **Updated 2026-12.** This page describes P4sim **v1.0.0**, the version behind the paper; a rerun with v1.0.0 on ns-3.39 gave exactly the byte counts of the captured output below; only the wall-clock run times differ. The data plotted in Figures 4 and 5 were recorded in January 2025 with this example's predecessor, `p4-ipv4-forwarding-test`, on ns-3.35. For P4sim 2.x, see the [main README](../../Readme.md#using-p4sim-2x-main). Each corrected spot carries a short **Why** note.
 
 ---
 
