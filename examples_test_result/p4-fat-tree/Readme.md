@@ -1,6 +1,12 @@
 # fat tree
 
-We run `./ns3 run p4-topo-fattree -- --podnum=6 --pcap=true`. The ns-3 script is in [p4sim/examples/p4-topo-fattree.cc](https://github.com/HapCommSys/p4sim/blob/main/examples/p4-topo-fattree.cc), the P4 scrpit is in [p4sim/examples/p4src/fat-tree/](https://github.com/HapCommSys/p4sim/tree/main/examples/p4src/fat-tree).
+We run `./ns3 run p4-topo-fattree -- --podnum=6 --pcap=true`. The ns-3 script is in [p4sim/examples/p4-topo-fattree.cc](https://github.com/RoboNets-Dresden/p4sim/blob/v1.0.0/examples/p4-topo-fattree.cc), the P4 scrpit is in [p4sim/examples/p4src/fat-tree/](https://github.com/RoboNets-Dresden/p4sim/tree/v1.0.0/examples/p4src/fat-tree).
+
+> **Updated 2026-12:**
+> - **Links.** P4sim moved from `HapCommSys/p4sim` to `RoboNets-Dresden/p4sim`, and its `main` branch is now P4sim 2.x. The links point to v1.0.0, the version behind the paper and the output below.
+> - **Building.** With the plain `v1.0.0` tag, this example fails to link (`undefined reference to vtable for ns3::CsmaHelper`). Use commit `70840f0` (v1.0.0 plus the CMake fix `a66207d`), as described in the [main README](../../Readme.md#requirements-and-environment-setup).
+> - **Command.** The command above works as written. Do not put the `--` inside quotes: `./ns3 run "p4-topo-fattree -- --podnum=6"` stops with `Invalid command-line argument: --`. The quoted form without `--` also works: `./ns3 run "p4-topo-fattree --podnum=6 --pcap=true"`.
+> - **Rerun.** On 2026-12-02 (v1.0.0, ns-3.39, debug build) the run took 54.4 s and wrote 324 PCAP files. On P4sim 2.x it takes about 0.5 s.
 
 ```bash
 Simulate Running time: 55386ms

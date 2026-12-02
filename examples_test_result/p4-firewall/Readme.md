@@ -24,7 +24,9 @@ Our P4 program will be written for the V1Model architecture implemented on P4.or
 
 # Run
 
-`./ns3 run p4-firewall` the scripts is in [p4sim/examples/p4-firewall.cc](https://github.com/HapCommSys/p4sim/blob/main/examples/p4-firewall.cc), and the P4 scripts is in [p4sim/examples/p4src/firewall](https://github.com/HapCommSys/p4sim/tree/main/examples/p4src/firewall). 
+`./ns3 run p4-firewall` the scripts is in [p4sim/examples/p4-firewall.cc](https://github.com/RoboNets-Dresden/p4sim/blob/v1.0.0/examples/p4-firewall.cc), and the P4 scripts is in [p4sim/examples/p4src/firewall](https://github.com/RoboNets-Dresden/p4sim/tree/v1.0.0/examples/p4src/firewall). 
+
+> **Why updated (2026-12):** P4sim moved from `HapCommSys/p4sim` to `RoboNets-Dresden/p4sim`, and its `main` branch is now P4sim 2.x (where this example was revised). The links point to v1.0.0, the version behind the paper and the output below.
 
 We using three flows for testing the connection. 
 In this simulation setup, we designed a testbed to evaluate the behavior of a stateful firewall under multiple concurrent flows using ns-3.

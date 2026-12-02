@@ -2,6 +2,8 @@
 
 This tutorial walks you through a simple P4-based calculator running inside an ns-3 simulation using the p4sim module. The switch performs arithmetic directly in the data plane — no control plane needed.
 
+> **Note (2026-12):** this example was added to the artifact in 2026-03 and needs **P4sim 2.x** (the `main` branch of [RoboNets-Dresden/p4sim](https://github.com/RoboNets-Dresden/p4sim)). It does not exist in P4sim v1.0.0, the version behind the paper. A rerun on 2026-12-02 with P4sim 2.x printed `[PASS] 1 + 2 = 3`. See the [main README](../../Readme.md#using-p4sim-2x-main).
+
 > This example mirrors the [calc exercise](https://github.com/p4lang/tutorials/tree/master/exercises/calc) from [p4lang/tutorials](https://github.com/p4lang/tutorials), adapted for ns-3 + p4sim.
 
 ---

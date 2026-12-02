@@ -20,8 +20,10 @@ This example demonstrates IPv4 forwarding through a P4 switch using the **PSA (P
 
 | File | Description |
 |------|-------------|
-| [`p4-psa-ipv4-forwarding.cc`](https://github.com/HapCommSys/p4sim/blob/main/examples/p4-psa-ipv4-forwarding.cc) | ns-3 simulation script |
-| [`simple_psa.p4`](https://github.com/HapCommSys/p4sim/tree/main/examples/p4src/simple_psa) | P4 program (PSA architecture) |
+| [`p4-psa-ipv4-forwarding.cc`](https://github.com/RoboNets-Dresden/p4sim/blob/v1.0.0/examples/p4-psa-ipv4-forwarding.cc) | ns-3 simulation script |
+| [`simple_psa.p4`](https://github.com/RoboNets-Dresden/p4sim/tree/v1.0.0/examples/p4src/simple_psa) | P4 program (PSA architecture) |
+
+> **Why updated (2026-12):** P4sim moved from `HapCommSys/p4sim` to `RoboNets-Dresden/p4sim`, and its `main` branch is now P4sim 2.x. The links point to v1.0.0, the version behind the paper.
 
 > Note: Unlike the V1model example, the PSA switch loads the flow table entries from within the JSON pipeline configuration rather than a separate `flowtable_X.txt` file.
 
@@ -73,7 +75,9 @@ Final Received Throughput:    3 Mbps
 | RX Throughput | 3 Mbps | 3 Mbps |
 | Packet loss | ~1 packet | ~1 packet |
 
-Both architectures achieve the same forwarding correctness. The PSA run is faster in wall-clock time for this small scenario. The difference grows at higher bandwidth — see Figure 5 in the paper.
+Both architectures achieve the same forwarding correctness. The PSA run is faster in wall-clock time for this small scenario.
+
+> **Why updated (2026-12):** the old text added "The difference grows at higher bandwidth — see Figure 5 in the paper". Figure 5 compares P4sim (V1model) with the ns-3 bridge; it has no PSA data. In the 2026-12-02 rerun (v1.0.0, ns-3.39) the PSA example also sent 3 Mbps, with a run time of 413 / 442 ms (simulate / total).
 
 ---
 
@@ -85,3 +89,5 @@ Both architectures achieve the same forwarding correctness. The PSA run is faste
 | `p4-psa-ipv4-forwarding-1-0.pcap` | Switch port 0 | Packets entering the switch |
 | `p4-psa-ipv4-forwarding-1-1.pcap` | Switch port 1 | Packets leaving the switch |
 | `p4-psa-ipv4-forwarding-2-0.pcap` | Host 1 NIC | All packets received by Host 1 |
+
+> **Note (2026-12):** these four files are byte-identical copies of `raw_result/pcap_ipv4_forwarding/p4-ipv4-forwarding-test-*.pcap`, which come from the January 2025 V1model test program, not from the PSA example. They show the same kind of traffic (about 3 Mbps of 1000-byte UDP packets from Host 0 to Host 1). To get PSA PCAPs, run the example yourself.

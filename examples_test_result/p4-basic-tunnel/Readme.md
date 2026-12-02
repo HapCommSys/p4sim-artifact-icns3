@@ -51,7 +51,9 @@ From the figure, there are two flows, one with **Noraml UDP** and **the other wi
 
 wireshark with the header tunnel (but this may not directly detected by wireshark)
 
-Another debug approach is [print the packets with all headers.](https://github.com/HapCommSys/p4sim/blob/main/model/p4-switch-net-device.cc#L266-L269)
+Another debug approach is [print the packets with all headers.](https://github.com/RoboNets-Dresden/p4sim/blob/v1.0.0/model/p4-switch-net-device.cc#L266-L269)
+
+> **Why updated (2026-12):** this link and the `header_custom.log` link below pointed to `HapCommSys/p4sim/blob/main/...`. P4sim moved to `RoboNets-Dresden/p4sim`; on its `main` branch, lines 266–269 are now unrelated code and `logs/header_custom.log` was removed. Both links now point to the v1.0.0 tag, where they show the `// @debug` lines and the log.
 
 ```c++
 // @debug
@@ -59,7 +61,7 @@ Another debug approach is [print the packets with all headers.](https://github.c
         // ns3Packet->Print(std::cout);
         // std::cout << ns3Packet->GetSize() << std::endl;
 
-// And you will get that (This is logging with sender side.), check the https://github.com/HapCommSys/p4sim/blob/main/logs/header_custom.log for more:
+// And you will get that (This is logging with sender side.), check the https://github.com/RoboNets-Dresden/p4sim/blob/v1.0.0/logs/header_custom.log for more:
 ***Netdevice: Sending: before adding the custom header 
 ns3::Ipv4Header (tos 0x0 DSCP Default ECN Not-ECT ttl 64 id 0 protocol 17 offset (bytes) 0 flags [none] length: 1028 10.1.1.1 > 10.1.1.2) ns3::UdpHeader (length: 1008 49153 > 12000) Payload (size=1000) 
 ***Netdevice: Sending: after adding the custom header 
@@ -184,11 +186,13 @@ Two streams are configured:
 * **Stream 1 (Tunnel Stream)**:
   `h0 → h1` with custom tunnel header and UDP
 
-  * Port: `12000`, Rate: `10 Mbps`
+  * Port: `12000`, Rate: `1 Mbps` (125 packets/s)
 * **Stream 2 (Normal UDP)**:
   `h0 → h1` using regular UDP (no custom header)
 
-  * Port: `1301`, Rate: `40 Mbps`
+  * Port: `1301`, Rate: `4 Mbps` (500 packets/s)
+
+> **Why updated (2026-12):** this list said 10 Mbps and 40 Mbps, as the paper text does. The v1.0.0 code sends `{"1Mbps", "4Mbps"}` for 3 s, which matches the PCAPs in this directory (374 tunnel and 1499 normal packets). The 1 : 4 ratio and the paths are as in the paper.
 
 ### 5. **Monitoring**
 
@@ -215,8 +219,10 @@ At the end of simulation:
 ## Usage
 
 ```bash
-./waf --run "p4-basic-tunnel --runnum=1 --pktSize=1000 --pcap=true"
+./ns3 run "p4-basic-tunnel --runnum=1 --pktSize=1000 --pcap=true"
 ```
+
+> **Why updated (2026-12):** the old command used `./waf --run`. ns-3.39 builds with CMake and the `./ns3` script; waf no longer exists there. The other options in the list below are set in the source, not on the command line.
 
 Adjust the following as needed:
 
