@@ -5,6 +5,8 @@ The result is in `traffic_data.txt`, we tracing the `switch 0 port 0` as the inp
 
 The switch number marked may different with the `switchNodes[0]` id in that `switchNodes`.
 
+> **Note (2026-12):** `traffic_data.txt` has 41 rows (40 s of traffic) and comes from a commit before P4sim v1.0.0 with the same load (1000 flows × 10 Mbps). P4sim v1.0.0 sends for 60 s and names the output `throughput_log_1.txt`. The plot scripts read `traffic_data.txt` from the current directory, so run them here: `python3 ../../plot/throughput_lb.py`. See the [main README, Section 5.2](../../Readme.md#section-52--load-balancing-in-spine-leaf).
+
 ```c++
     // Add call back for netdevice we want to trace
     Ptr<NetDevice> netDevice0 = switchNodes[0].switchDevices.Get(0); // switch 0 port 0

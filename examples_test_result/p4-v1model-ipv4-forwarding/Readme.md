@@ -2,6 +2,8 @@
 
 This example runs a host-to-host UDP forwarding simulation through a single P4 switch using the **V1model** architecture. It is the baseline benchmark used in **Section 5.1** of the paper to compare throughput and simulation time across p4sim, ns-3 bridge, and Mininet/BMv2.
 
+> **Updated 2026-12.** This page describes P4sim **v1.0.0**, the version behind the paper; a rerun with v1.0.0 on ns-3.39 gave exactly the byte counts and times of the captured output below (only the wall-clock run times differ). The data plotted in Figures 4 and 5 were recorded in January 2025 with this example's predecessor, `p4-ipv4-forwarding-test`, on ns-3.35. For P4sim 2.x, see the [main README](../../Readme.md#using-p4sim-2x-main). Each corrected spot carries a short **Why** note.
+
 ---
 
 ## Topology
@@ -20,16 +22,18 @@ This example runs a host-to-host UDP forwarding simulation through a single P4 s
 
 | File | Description |
 |------|-------------|
-| [`p4-v1model-ipv4-forwarding.cc`](https://github.com/HapCommSys/p4sim/blob/main/examples/p4-v1model-ipv4-forwarding.cc) | ns-3 simulation script |
-| [`simple_v1model.p4`](https://github.com/HapCommSys/p4sim/tree/main/examples/p4src/simple_v1model) | P4 program (V1model architecture) |
-| [`flowtable_0.txt`](https://github.com/HapCommSys/p4sim/blob/main/examples/p4src/simple_v1model/flowtable_0.txt) | Static flow table entries for the switch |
+| [`p4-v1model-ipv4-forwarding.cc`](https://github.com/RoboNets-Dresden/p4sim/blob/v1.0.0/examples/p4-v1model-ipv4-forwarding.cc) | ns-3 simulation script |
+| [`simple_v1model.p4`](https://github.com/RoboNets-Dresden/p4sim/tree/v1.0.0/examples/p4src/simple_v1model) | P4 program (V1model architecture) |
+| [`flowtable_0.txt`](https://github.com/RoboNets-Dresden/p4sim/blob/v1.0.0/examples/p4src/simple_v1model/flowtable_0.txt) | Static flow table entries for the switch |
+
+> **Why updated (2026-12):** P4sim moved from `HapCommSys/p4sim` to `RoboNets-Dresden/p4sim`, and its `main` branch now holds a rewritten example. The links point to the v1.0.0 tag.
 
 ---
 
 ## How to Run
 
 ```bash
-# Basic run (default: 1 Mbps, P4 switch)
+# Basic run (default: 3 Mbps, P4 switch)
 ./ns3 run p4-v1model-ipv4-forwarding
 
 # With explicit options
@@ -42,11 +46,19 @@ This example runs a host-to-host UDP forwarding simulation through a single P4 s
 |-----------|---------|-------------|
 | `model` | `0` | `0` = P4 switch, `1` = ns-3 bridge device |
 | `pktSize` | `1000` | Packet size in bytes |
-| `appDataRate` | `1Mbps` | Application sending rate (e.g., `100Mbps`, `1Gbps`) |
-| `pcap` | `false` | Enable PCAP trace files |
+| `appDataRate` | `3Mbps` | Application sending rate (e.g., `100Mbps`, `1Gbps`) |
+| `pcap` | `true` | Enable PCAP trace files |
 | `runnum` | `1` | Run index for scripted parameter sweeps |
+| `--ns3::P4SwitchNetDevice::SwitchRate` | `1000` | Global ns-3 attribute: packets per second the P4 switch processes |
 
-To reproduce the paper benchmark (Section 5.1), sweep `appDataRate` from 1 Mbps to 10,000 Mbps with both `--model=0` (p4sim) and `--model=1` (ns-3 bridge) and record the reported throughput and wall-clock time.
+To reproduce the paper benchmark (Section 5.1), sweep `appDataRate` from 1 Mbps to 10,000 Mbps with both `--model=0` (p4sim) and `--model=1` (ns-3 bridge) and record the reported throughput and wall-clock time. In v1.0.0 you also need:
+- `--ns3::P4SwitchNetDevice::SwitchRate=<rate in Mbps × 125>` for `--model=0`. The default of 1000 packets/s limits the P4 switch to 8 Mbps with 1000-byte packets.
+- `--pcap=false`. At 1 Gbps and above, PCAP files reach gigabytes.
+- For 10,000 Mbps, a 10 Gbps link. The link rate is set in the source (line 177, `std::string ns3_link_rate = "1000Mbps";`); there is no command-line option for it.
+
+The full commands are in the [main README, Section 5.1](../../Readme.md#section-51--ipv4-forwarding-throughput).
+
+> **Why updated (2026-12):** the old table gave `1Mbps` and `false` as defaults; the v1.0.0 code uses `3Mbps` and `true`, as the captured output below shows (3 Mbps). Without the three additions above, a sweep with v1.0.0 gives 8 Mbps at every rate above 8 Mbps and at most 945 Mbps at 10,000 Mbps.
 
 ---
 
@@ -84,11 +96,13 @@ Final Received Throughput:    3 Mbps
 
 | Field | Meaning |
 |-------|---------|
-| `Simulate Running time` | Wall-clock time for the ns-3 event loop — used in **Figure 5** |
-| `Total Running time` | Includes setup and teardown overhead |
+| `Simulate Running time` | Wall-clock time for the ns-3 event loop |
+| `Total Running time` | Includes setup and teardown overhead — used in **Figure 5** |
 | `Final Received Throughput` | Application-layer throughput — used in **Figure 4** |
 
 Near-zero packet loss (1 packet in this run = 0.09%) is expected and acceptable.
+
+> **Why updated (2026-12):** the table said Figure 5 uses `Simulate Running time`. The numbers in `plot/ipv4_time_usage_v1.py` are the `Total Running time` values of the January 2025 logs (for example 5401 ms for P4sim at 1 Mbps).
 
 ---
 
@@ -102,6 +116,8 @@ Near-zero packet loss (1 packet in this run = 0.09%) is expected and acceptable.
 | `p4-v1model-ipv4-forwarding-2-0.pcap` | Host 1 NIC | All packets received by Host 1 |
 
 Open any PCAP in Wireshark to inspect the IPv4/UDP headers and verify forwarding correctness.
+
+> **Note (2026-12):** when you run the v1.0.0 example yourself, it names its PCAP files `p4-psa-ipv4-forwarding-*.pcap` (the source passes that prefix to `EnablePcapAll`). The sender-side files `-0-0` and `-1-0` in this directory are byte-identical to `raw_result/pcap_ipv4_forwarding/p4-ipv4-forwarding-test-0-0.pcap` and `-1-0.pcap` from the January 2025 program.
 
 ---
 

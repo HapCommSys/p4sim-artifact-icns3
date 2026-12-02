@@ -2,6 +2,13 @@
 
 This tutorial walks you through a complete experiment that evaluates **priority queue scheduling** in a P4-programmable switch using the p4sim simulator. You will learn how to run the simulation, collect PCAP traces, extract packet statistics, and generate visualization plots.
 
+> **Updated 2026-12.**
+> - **Not a paper figure.** This is a QoS example. The main README used to call it "Figure 6", but Figure 6 of the paper is the spine-leaf topology, and the paper has no queue experiment.
+> - **Version.** The results on this page come from P4sim **v1.0.0**. A rerun on 2026-12-02 (v1.0.0, ns-3.39) produced four PCAPs that are byte-identical to the ones in this directory.
+> - **P4sim 2.x behaves differently.** The default switch rate is now 1500 pps, so nothing congests. With `--switchRate=1200` the switch drops packets in arrival order before classifying them, so Flow 1 loses 45% and the example ends with `[FAIL]`. For strict priority on 2.x, use the example `p4-priority-queues`. See the [main README](../../Readme.md#using-p4sim-2x-main).
+>
+> Each corrected spot below carries a short **Why** note.
+
 ---
 
 ## Overview
@@ -36,13 +43,15 @@ The experiment simulates a network where three flows with different priorities c
 
 ## Step 1: Run the Simulation
 
-The simulation script is [p4sim/examples/p4-queue-test.cc](https://github.com/HapCommSys/p4sim/blob/main/examples/p4-queue-test.cc).
+The simulation script is [p4sim/examples/p4-queue-test.cc (v1.0.0)](https://github.com/RoboNets-Dresden/p4sim/blob/v1.0.0/examples/p4-queue-test.cc).
 
-Run it from the p4sim build directory:
+Run it from the root of the ns-3 tree:
 
 ```bash
-./waf --run p4-queue-test
+./ns3 run p4-queue-test
 ```
+
+> **Why updated (2026-12):** the old command was `./waf --run p4-queue-test`. ns-3.39 builds with CMake and the `./ns3` script; waf no longer exists there. The link now points to the v1.0.0 tag at the new P4sim address, because the code on `main` has other defaults.
 
 This generates four PCAP files in the current directory:
 
@@ -70,11 +79,15 @@ The difference between them reveals what the switch dropped or delayed.
 
 ## Step 3: Extract Packet Statistics (Generate CSV Files)
 
-Run the analysis script to parse the PCAP files and produce CSV summaries:
+Run the analysis script to parse the PCAP files and produce CSV summaries. It needs `dpkt` and `pandas` (`pip install numpy matplotlib pandas dpkt`) and reads `p4-queue-test-0-0.pcap` and `p4-queue-test-2-0.pcap` from the current directory:
 
 ```bash
 python3 plot_3_0.py
 ```
+
+To analyze your own run, start the script in the directory that holds the new PCAPs: `python3 <artifact>/examples_test_result/p4-queue-test/plot_3_0.py`.
+
+> **Why updated (2026-12):** the main README's pip line did not include `pandas`, which the script imports, and the old text did not say where the script looks for the PCAPs.
 
 This generates two CSV files:
 
@@ -132,6 +145,8 @@ egress_buffer_p_2 = [0]*12  # always 0 — Flow 2 never queues up
 
 > To collect this data yourself, enable queue-status printing in the simulation code (see comments in `p4-queue-test.cc`).
 
+> **Note (2026-12):** because these arrays are fixed, panel (A) of the figure always shows the same queue occupancy, whatever the PCAPs contain. Only panels (B) and (C) come from the PCAPs. With PCAPs that cover fewer than 12 seconds of latency data, the script stops with `ValueError: x and y must have same first dimension` (seen with P4sim 2.x and `--switchRate=1200`).
+
 ---
 
 ## Step 5: Generate the Plot
@@ -142,9 +157,12 @@ The same `plot_3_0.py` script produces a three-panel figure after parsing the PC
 python3 plot_3_0.py
 ```
 
-Output files:
+Output file:
 - `QueueModel.pdf` — publication-quality vector figure
-- `queuemodel.png` — raster version for quick preview
+
+The `queuemodel.png` in this directory is a raster copy for quick preview; the script does not write it.
+
+> **Why updated (2026-12):** the old text listed `queuemodel.png` as a script output. The script only calls `savefig("QueueModel.pdf")`.
 
 ### Reading the Figure
 
@@ -180,11 +198,14 @@ Compares TX (sender) and RX (receiver) rates per flow:
 | `packet_A.csv` | `plot_3_0.py` parsing `p4-queue-test-0-0.pcap` | Per-flow packet rates at sender (pps) |
 | `packet_B.csv` | `plot_3_0.py` parsing `p4-queue-test-2-0.pcap` | Per-flow packet rates at receiver (pps) |
 | `plot_3_0.py` | — | Analysis and plotting script |
-| `QueueModel.pdf` / `queuemodel.png` | `plot_3_0.py` | Three-panel result figure |
+| `QueueModel.pdf` | `plot_3_0.py` | Three-panel result figure |
+| `queuemodel.png` | Not made by the script | Raster preview of the figure |
 
 ---
 
 ## LaTeX Snippet
+
+> **Note (2026-12):** this text is a draft. The published paper does not contain a queue-management section or this figure.
 
 ```latex
 \subsection{Queue Management}

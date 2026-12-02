@@ -2,6 +2,8 @@
 
 Raw throughput measurement results for IPv4 forwarding, comparing Mininet/BMv2 and ns-3 (bridge and P4 switch). These files are the data source for **Figure 4** and **Figure 5** in the paper.
 
+> **Note (2026-12):** the ns-3 logs were recorded in January 2025 with the test program `p4-ipv4-forwarding-test` on **ns-3.35** (waf); the logs show the build directory `/home/p4/workdir/ns3.35/build` and the command `./waf --run "p4-ipv4-forwarding-test ..."`. In P4sim v1.0.0 that program sits in `deprecated/` and is not built; its successor is `p4-v1model-ipv4-forwarding`. Each run has about 5 s of start-up time (`Total Running time` minus `Simulate Running time`), which the current versions no longer have. See the [main README](../../Readme.md#what-the-2026-12-02-rerun-confirmed).
+
 ---
 
 ## Directory Structure
@@ -40,13 +42,18 @@ To extract the numbers for plotting, the Python scripts in `../../plot/` read th
 
 ### p4sim and ns-3 bridge
 
+The files here cannot be regenerated exactly (see the note at the top). To produce comparable data with P4sim v1.0.0, follow [Section 5.1 of the main README](../../Readme.md#section-51--ipv4-forwarding-throughput). In short:
+
 ```bash
-# Sweep bandwidth points with P4 switch (model=0) and ns-3 bridge (model=1)
-for rate in 1 10 20 30 40 50 100 1000 5000 10000; do
-  ./ns3 run "p4-v1model-ipv4-forwarding --model=0 --appDataRate=${rate}Mbps --pktSize=1000" >> raw_result/print_ipv4_forwarding/ipv4_forward_throughput_p4sim
-  ./ns3 run "p4-v1model-ipv4-forwarding --model=1 --appDataRate=${rate}Mbps --pktSize=1000" >> raw_result/print_ipv4_forwarding/ipv4_forward_throughput_ns3
+# Sweep the points of Figures 4 and 5 with P4 switch (model=0) and ns-3 bridge (model=1)
+for rate in 1 10 20 30 40 50 60 70 80 90 100 1000; do
+  ./ns3 run "p4-v1model-ipv4-forwarding --model=0 --appDataRate=${rate}Mbps --pktSize=1000 --pcap=false --ns3::P4SwitchNetDevice::SwitchRate=$((rate * 125))" >> my_throughput_p4sim
+  ./ns3 run "p4-v1model-ipv4-forwarding --model=1 --appDataRate=${rate}Mbps --pktSize=1000 --pcap=false" >> my_throughput_ns3
 done
+# 10000 Mbps needs a 10 Gbps link: see the main README, Section 5.1, Step 2
 ```
+
+> **Why updated (2026-12):** the old loop presented `p4-v1model-ipv4-forwarding` as the source of these files and appended to them. With v1.0.0 it also needs the `SwitchRate` override (otherwise 8 Mbps at every rate above 8 Mbps), `--pcap=false` (otherwise gigabytes of PCAP files), and a 10 Gbps link for 10000 Mbps. The rates now match the plotted points (1, 10, 20, …, 100, 1000, 10000 Mbps).
 
 ### Mininet + BMv2
 

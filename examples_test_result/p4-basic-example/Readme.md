@@ -19,7 +19,9 @@
  *  └────────┘     └────────┘    └────────┘     └────────┘
  */
 
-Script [`p4sim/examples/p4-basic-example.cc`](https://github.com/HapCommSys/p4sim/blob/main/examples/p4-basic-example.cc), P4 Script [basic](https://github.com/HapCommSys/p4sim/tree/main/examples/p4src/p4_basic)
+Script [`p4sim/examples/p4-basic-example.cc`](https://github.com/RoboNets-Dresden/p4sim/blob/v1.0.0/examples/p4-basic-example.cc), P4 Script [basic](https://github.com/RoboNets-Dresden/p4sim/tree/v1.0.0/examples/p4src/p4_basic)
+
+> **Why updated (2026-12):** P4sim moved from `HapCommSys/p4sim` to `RoboNets-Dresden/p4sim`, and its `main` branch is now P4sim 2.x. The links point to v1.0.0, the version behind the paper and the output below.
 
 Run with `./ns3 run p4-basic-example`
 
